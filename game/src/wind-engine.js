@@ -130,7 +130,10 @@ export function stepFlight(state, input, dt) {
     else state.stats.crosswindTime += dt;
     state.stats.minAirborneSpeed = Math.min(state.stats.minAirborneSpeed, state.speed);
     const side = Math.sign(((state.headingDeg - state.wind.fromDeg + 540) % 360) - 180) || 1;
-    if (state.lastTackSide !== 0 && side !== state.lastTackSide && factor > 0.3) state.stats.tacks += 1;
+  if (state.lastTackSide !== 0 && side !== state.lastTackSide && factor > 0.3) {
+        state.stats.tacks += 1;
+        state.score += 25; // tack bonus: working the wind pays, drifting downwind does not
+    }
     state.lastTackSide = side;
   }
   state.stats.maxAlt = Math.max(state.stats.maxAlt, state.alt);
